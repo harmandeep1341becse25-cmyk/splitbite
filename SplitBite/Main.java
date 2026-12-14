@@ -68,14 +68,12 @@ public class Main {
             System.out.println("2. Create Food Group");
             System.out.println("3. View Available Groups");
             System.out.println("4. Join a Group");
-            System.out.println("5. View My Created Groups");
-            System.out.println("6. View My Joined Groups");
-            System.out.println("7. View Group Members");
-            System.out.println("8. Add Group Food Bill");
-            System.out.println("9. View My Expenses");
-            System.out.println("10. View Dashboard");
-            System.out.println("11. Close a Group");
-            System.out.println("12. Logout");
+            System.out.println("5. View My Joined Groups");
+            System.out.println("6. View Group Members");
+            System.out.println("7. Add Group Food Bill & View My Expenses");
+            System.out.println("8. View Dashboard");
+            System.out.println("9. Close a Group");
+            System.out.println("10. Logout");
             int choice = readInt("Choose: ");
             try {
                 switch (choice) {
@@ -83,14 +81,12 @@ public class Main {
                     case 2: createGroup(user); break;
                     case 3: showGroups(groupService.availableGroups()); break;
                     case 4: joinGroup(user); break;
-                    case 5: showGroups(groupService.myGroups(user.getUserId(),true)); break;
-                    case 6: showGroups(groupService.myGroups(user.getUserId(),false)); break;
-                    case 7: showMembers(); break;
-                    case 8: addBill(user); break;
-                    case 9: showExpenses(user); break;
-                    case 10: dashboard(user); break;
-                    case 11: closeGroup(user); break;
-                    case 12: loggedIn = false; System.out.println("Logged out."); break;
+                    case 5: showGroups(groupService.myGroups(user.getUserId(),false)); break;
+                    case 6: showMembers(); break;
+                    case 7: manageBillsAndExpenses(user); break;
+                    case 8: dashboard(user); break;
+                    case 9: closeGroup(user); break;
+                    case 10: loggedIn = false; System.out.println("Logged out."); break;
                     default: System.out.println("Invalid choice.");
                 }
             } catch (SQLException ex) {
@@ -110,7 +106,7 @@ public class Main {
         System.out.println("Role: " + u.getRole()); // polymorphic overridden method
     }
 
-    private static void createGroup(User u) throws SQLException {
+    private static void createGroup(User u) throws SQLException, SplitBiteValidationException {
         System.out.print("Group name: "); String name = sc.nextLine();
         System.out.print("Cuisine/food type: "); String cuisine = sc.nextLine();
         System.out.print("Restaurant/location: "); String location = sc.nextLine();
@@ -151,6 +147,24 @@ public class Main {
         List<String[]> members = groupService.members(id);
         if (members.isEmpty()) System.out.println("No members found.");
         else System.out.print(groupService.makeMemberSummary(members));
+    }
+
+    private static void manageBillsAndExpenses(User u) throws SQLException {
+        System.out.println("\n1. Add Group Food Bill");
+        System.out.println("2. View My Expenses");
+        int choice = readInt("Choose: ");
+        switch (choice) {
+            case 1:
+                addBill(u);
+                System.out.println("\nMy Expenses:");
+                showExpenses(u);
+                break;
+            case 2:
+                showExpenses(u);
+                break;
+            default:
+                System.out.println("Invalid choice.");
+        }
     }
 
     private static void addBill(User u) throws SQLException {

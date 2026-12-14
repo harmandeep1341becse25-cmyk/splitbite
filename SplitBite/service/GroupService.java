@@ -15,7 +15,8 @@ public class GroupService {
     private ExpenseDAO expenseDAO = new ExpenseDAO();
 
     public int createGroup(User user, String name, String cuisine, String location,
-            LocalDate date, LocalTime time, int max, double budget, String description)            throws SQLException, SplitBiteValidationException {
+            LocalDate date, LocalTime time, int max, double budget, String description)
+            throws SQLException, SplitBiteValidationException {
         if (name.trim().isEmpty() || cuisine.trim().isEmpty() || location.trim().isEmpty())
             throw new IllegalArgumentException("Group name, cuisine and location are required.");
         if (date.isBefore(LocalDate.now()) || max < 2 || budget < 0)
