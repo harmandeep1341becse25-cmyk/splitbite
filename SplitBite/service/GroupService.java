@@ -75,7 +75,7 @@ public class GroupService {
         while (listIterator.hasNext()) listIterator.next();
         if (!queue.isEmpty()) queue.peek();
         if (!priority.isEmpty()) priority.peek();
-        // The collections above are small demonstrations; actual output uses the DAO result.
+        
     }
 
     // Comparator and lambda sorting example.
