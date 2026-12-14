@@ -19,3 +19,4 @@ public class Expense {
     public double getTotalBill() { return totalBill; }
     public double getIndividualShare() { return individualShare; }
 }
+// Expense Java
