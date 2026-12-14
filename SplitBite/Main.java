@@ -74,9 +74,8 @@ public class Main {
             System.out.println("8. Add Group Food Bill");
             System.out.println("9. View My Expenses");
             System.out.println("10. View Dashboard");
-            System.out.println("11. Export Expense Report to CSV");
-            System.out.println("12. Close a Group");
-            System.out.println("13. Logout");
+            System.out.println("11. Close a Group");
+            System.out.println("12. Logout");
             int choice = readInt("Choose: ");
             try {
                 switch (choice) {
@@ -90,17 +89,14 @@ public class Main {
                     case 8: addBill(user); break;
                     case 9: showExpenses(user); break;
                     case 10: dashboard(user); break;
-                    case 11: exportReport(user); break;
-                    case 12: closeGroup(user); break;
-                    case 13: loggedIn = false; System.out.println("Logged out."); break;
+                    case 11: closeGroup(user); break;
+                    case 12: loggedIn = false; System.out.println("Logged out."); break;
                     default: System.out.println("Invalid choice.");
                 }
             } catch (SQLException ex) {
                 System.out.println("Database error: " + ex.getMessage());
             } catch (IllegalArgumentException ex) {
                 System.out.println("Input error: " + ex.getMessage());
-            } catch (IOException ex) {
-                System.out.println("File error: " + ex.getMessage());
             } catch (Exception ex) {
                 System.out.println("Error: " + ex.getMessage());
             }
